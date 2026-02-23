@@ -1,0 +1,92 @@
+{% extends "students/navigation.html" %}
+
+{% block page_title %}Academic Performance{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-[#1E293B] p-6 rounded-[2rem] border border-slate-700 shadow-xl relative overflow-hidden group">
+            <div class="relative z-10">
+                <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Cumulative GPA</p>
+                <h3 class="text-4xl font-black text-white tracking-tighter">{{ overall_gpa }}</h3>
+            </div>
+            <svg class="absolute -right-4 -bottom-4 w-24 h-24 text-slate-800 rotate-12 group-hover:text-cyan-500/10 transition-colors" fill="currentColor" viewBox="0 0 20 20"><path d="M10.394 2.827a1 1 0 00-1.588 0l-8 11a1 1 0 00.794 1.573h16a1 1 0 00.794-1.573l-8-11z"></path></svg>
+        </div>
+
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm">
+            <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Total Credits</p>
+            <h3 class="text-4xl font-black text-slate-900 tracking-tighter">{{ total_credits|default:"0.0" }}</h3>
+        </div>
+
+        <div class="bg-white p-6 rounded-[2rem] border border-slate-100 shadow-sm">
+            <p class="text-slate-400 text-xs font-bold uppercase tracking-widest mb-1">Academic Standing</p>
+            <h3 class="text-xl font-bold {% if standing == 'Academic Probation' %}text-red-500{% else %}text-cyan-600{% endif %} tracking-tight mt-2">{{ standing }}</h3>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-[2rem] border border-slate-100 shadow-sm overflow-hidden">
+        <div class="px-8 py-6 border-b border-slate-50 flex justify-between items-center">
+            <h3 class="font-bold text-slate-900">Current Semester Breakdown</h3>
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Spring 2026</span>
+        </div>
+
+        {% if grades_data %}
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-50/50">
+                        <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-widest">Course</th>
+                        <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-widest text-center">Midterm</th>
+                        <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-widest text-center">Final</th>
+                        <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-widest text-center">Total</th>
+                        <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-widest text-center">Grade</th>
+                        <th class="px-8 py-5 text-xs font-bold text-slate-500 uppercase tracking-widest text-center">GPA</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for item in grades_data %}
+                    <tr class="group hover:bg-slate-50/80 transition-all duration-200">
+                        <td class="px-8 py-5">
+                            <div class="text-sm font-bold text-slate-900">{{ item.course.course_name }}</div>
+                            <div class="text-[10px] font-bold text-slate-400 font-mono mt-0.5">{{ item.course.course_code }}</div>
+                        </td>
+
+                        {% if item.grade %}
+                        <td class="px-8 py-5 text-center text-sm font-semibold text-slate-600">{{ item.grade.midterm_score }}</td>
+                        <td class="px-8 py-5 text-center text-sm font-semibold text-slate-600">{{ item.grade.final_score }}</td>
+                        <td class="px-8 py-5 text-center">
+                            <span class="text-sm font-black text-slate-900">{{ item.grade.total_score }}</span>
+                        </td>
+                        <td class="px-8 py-5 text-center">
+                            <span class="inline-flex items-center justify-center h-10 w-10 rounded-xl bg-cyan-50 text-cyan-700 font-black text-sm border border-cyan-100 shadow-sm">
+                                {{ item.grade.grade_letter }}
+                            </span>
+                        </td>
+                        <td class="px-8 py-5 text-center text-sm font-bold text-slate-900">
+                            {{ item.grade.gpa }}
+                        </td>
+                        {% else %}
+                        <td colspan="5" class="px-8 py-5 text-center">
+                            <span class="text-xs font-bold text-slate-400 italic uppercase tracking-tighter bg-slate-100 px-3 py-1 rounded-full">
+                                Pending Release
+                            </span>
+                        </td>
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="p-20 text-center">
+            <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            </div>
+            <h3 class="text-slate-900 font-bold">No Records Found</h3>
+            <p class="text-slate-500 text-sm">You aren't currently enrolled in any courses for this term.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

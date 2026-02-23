@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Report - {{ generated_at|date:"Y-m-d" }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @media print {
+        .no-print {
+          display: none !important;
+        }
+        body {
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+        .print-border {
+          border: 1px solid #e2e8f0 !important;
+        }
+      }
+      /* Standard A4 Paper size setup for browser print */
+      @page {
+        size: A4;
+        margin: 1.5cm;
+      }
+    </style>
+  </head>
+  <body class="bg-slate-50 font-sans p-8 antialiased" onload="window.print()">
+    <div
+      class="no-print fixed top-6 right-6 z-50 flex items-center gap-3 bg-white/80 backdrop-blur-md p-3 rounded-2xl shadow-2xl border border-slate-200"
+    >
+      <button
+        onclick="window.print()"
+        class="flex items-center gap-2 px-5 py-2.5 bg-slate-900 text-white rounded-xl font-bold text-sm hover:bg-slate-800 transition-all shadow-lg shadow-slate-200"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"
+          ></path>
+        </svg>
+        Print to PDF
+      </button>
+      <button
+        onclick="window.close()"
+        class="px-5 py-2.5 bg-white text-slate-600 border border-slate-200 rounded-xl font-bold text-sm hover:bg-slate-50 transition-all"
+      >
+        Close
+      </button>
+    </div>
+
+    <div
+      class="max-w-[21cm] mx-auto bg-white p-12 shadow-sm min-h-[29.7cm] relative flex flex-col print:shadow-none print:p-0"
+    >
+      <div
+        class="flex justify-between items-start border-b-4 border-slate-900 pb-8 mb-10"
+      >
+        <div>
+          <h1
+            class="text-4xl font-black text-slate-900 uppercase tracking-tighter mb-1"
+          >
+            Student Report
+          </h1>
+          <p class="text-slate-500 font-bold uppercase tracking-widest text-xs">
+            Academic Records Division
+          </p>
+        </div>
+        <div class="text-right">
+          <p
+            class="text-[10px] font-black text-slate-400 uppercase tracking-widest"
+          >
+            Date Generated
+          </p>
+          <p class="text-slate-900 font-bold">
+            {{ generated_at|date:"F j, Y" }}
+          </p>
+          <p class="text-slate-500 text-xs">{{ generated_at|date:"g:i a" }}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-6 mb-10 no-print">
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+          <p class="text-[10px] font-black text-slate-400 uppercase mb-1">
+            Total Students
+          </p>
+          <p class="text-2xl font-black text-slate-900">
+            {{ students|length }}
+          </p>
+        </div>
+        <div
+          class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-center"
+        >
+          <p class="text-[10px] font-black text-slate-400 uppercase mb-1">
+            Report Status
+          </p>
+          <span
+            class="px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-lg text-[10px] font-black uppercase"
+            >Verified</span
+          >
+        </div>
+        <div
+          class="bg-slate-50 p-4 rounded-2xl border border-slate-100 text-right"
+        >
+          <p class="text-[10px] font-black text-slate-400 uppercase mb-1">
+            Confidentiality
+          </p>
+          <p
+            class="text-sm font-black text-slate-900 uppercase tracking-tighter italic"
+          >
+            Classified
+          </p>
+        </div>
+      </div>
+
+      <div class="flex-grow">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr
+              class="bg-slate-900 text-white print:bg-slate-100 print:text-slate-900"
+            >
+              <th
+                class="px-4 py-3 text-[10px] font-black uppercase tracking-widest border-r border-slate-800 print:border-slate-200"
+              >
+                Student Id
+              </th>
+              <th
+                class="px-4 py-3 text-[10px] font-black uppercase tracking-widest border-r border-slate-800 print:border-slate-200"
+              >
+                Full Name
+              </th>
+              <th
+                class="px-4 py-3 text-[10px] font-black uppercase tracking-widest border-r border-slate-800 print:border-slate-200"
+              >
+                G
+              </th>
+              <th
+                class="px-4 py-3 text-[10px] font-black uppercase tracking-widest border-r border-slate-800 print:border-slate-200"
+              >
+                Phone Number
+              </th>
+              <th
+                class="px-4 py-3 text-[10px] font-black uppercase tracking-widest"
+              >
+                Email Address
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 border-b border-slate-200">
+            {% for student in students %}
+            <tr class="hover:bg-slate-50 transition-colors">
+              <td
+                class="px-4 py-4 text-xs font-black text-slate-900 border-x border-slate-100 print:print-border"
+              >
+                {{ student.student_code }}
+              </td>
+              <td
+                class="px-4 py-4 text-xs font-bold text-slate-800 border-r border-slate-100 print:print-border"
+              >
+                {{ student.full_name }}
+              </td>
+              <td
+                class="px-4 py-4 text-xs font-bold text-slate-600 border-r border-slate-100 print:print-border"
+              >
+                {{ student.gender|slice:":1" }}
+              </td>
+              <td
+                class="px-4 py-4 text-xs font-mono text-slate-600 border-r border-slate-100 print:print-border"
+              >
+                {{ student.phone }}
+              </td>
+              <td
+                class="px-4 py-4 text-xs text-slate-600 border-r border-slate-100 print:print-border"
+              >
+                {{ student.user.email }}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div
+        class="mt-12 pt-6 border-t border-slate-100 flex justify-between items-center text-[9px] font-bold text-slate-400 uppercase tracking-[0.2em]"
+      >
+        <div>System-Generated Document</div>
+        <div class="flex items-center gap-2">
+          <span class="w-1.5 h-1.5 bg-slate-200 rounded-full"></span>
+          Confidential Report
+          <span class="w-1.5 h-1.5 bg-slate-200 rounded-full"></span>
+        </div>
+        <div>Page 1 of 1</div>
+      </div>
+    </div>
+  </body>
+</html>

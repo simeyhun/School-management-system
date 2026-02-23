@@ -1,0 +1,131 @@
+{% extends "teachers/navigation.html" %}
+
+{% block page_title %}{{ course.course_name }}{% endblock %}
+
+{% block content %}
+<div class="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div>
+            <div class="flex items-center gap-3 mb-2">
+                <span class="px-3 py-1 bg-indigo-100 text-indigo-700 text-xs font-black uppercase tracking-widest rounded-full">
+                    {{ course.course_code }}
+                </span>
+                <span class="h-1 w-1 rounded-full bg-slate-300"></span>
+                <p class="text-sm font-bold text-slate-500">{{ student_data|length }} Students Enrolled</p>
+            </div>
+            <h2 class="text-3xl font-black text-slate-800 tracking-tight">{{ course.course_name }}</h2>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+            <a href="{% url 'teachers:teacher_attendance_report' course.id %}" 
+               class="flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-200 text-slate-600 font-bold rounded-2xl hover:bg-slate-50 transition-all shadow-sm">
+                <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Report
+            </a>
+            <a href="{% url 'teachers:mark_attendance' course.id %}" 
+               class="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold rounded-2xl hover:opacity-90 transition-all shadow-lg shadow-emerald-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                Mark Attendance
+            </a>
+            <a href="{% url 'teachers:add_grade' course.id %}" 
+               class="flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold rounded-2xl hover:opacity-90 transition-all shadow-lg shadow-indigo-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                Manage Grades
+            </a>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/60 border border-white overflow-hidden">
+        {% if student_data %}
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-50/50">
+                        <th class="px-8 py-5 text-[11px] font-black text-slate-400 uppercase tracking-[0.2em]">Student Information</th>
+                        <th class="px-6 py-5 text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] text-center">Attendance Analytics</th>
+                        <th class="px-4 py-5 text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] text-center">Midterm</th>
+                        <th class="px-4 py-5 text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] text-center">Final</th>
+                        <th class="px-4 py-5 text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] text-center">Total</th>
+                        <th class="px-8 py-5 text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] text-center">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for item in student_data %}
+                    <tr class="group hover:bg-indigo-50/30 transition-colors">
+                        <td class="px-8 py-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center font-bold text-slate-500 text-xs">
+                                    {{ item.enrollment.student.full_name|slice:":1" }}
+                                </div>
+                                <div>
+                                    <div class="text-sm font-black text-slate-800 group-hover:text-indigo-600 transition-colors">
+                                        {{ item.enrollment.student.full_name }}
+                                    </div>
+                                    <div class="text-[11px] font-bold text-slate-400 uppercase tracking-tight">
+                                        ID: {{ item.enrollment.student.student_code }}
+                                    </div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="px-6 py-6">
+                            <div class="flex flex-col items-center gap-2">
+                                <div class="flex items-center justify-between w-32 mb-1">
+                                    <span class="text-xs font-black {% if item.attendance_percentage < 75 %}text-rose-500{% else %}text-emerald-500{% endif %}">
+                                        {{ item.attendance_percentage }}%
+                                    </span>
+                                    <span class="text-[10px] font-bold text-slate-400">{{ item.present_count }}/{{ item.total_attendance }}</span>
+                                </div>
+                                <div class="w-32 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full rounded-full {% if item.attendance_percentage < 75 %}bg-rose-500{% else %}bg-emerald-500{% endif %}"
+                                         style="width: {{ item.attendance_percentage }}%"></div>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td class="px-4 py-6 text-center">
+                            <span class="text-sm font-bold text-slate-600 bg-slate-50 px-3 py-1 rounded-lg">
+                                {{ item.grade.midterm_score|default:"-" }}
+                            </span>
+                        </td>
+                        <td class="px-4 py-6 text-center">
+                            <span class="text-sm font-bold text-slate-600 bg-slate-50 px-3 py-1 rounded-lg">
+                                {{ item.grade.final_score|default:"-" }}
+                            </span>
+                        </td>
+                        <td class="px-4 py-6 text-center">
+                            <span class="text-md font-black text-indigo-700">
+                                {{ item.grade.total_score|default:"-" }}
+                            </span>
+                        </td>
+
+                        <td class="px-8 py-6 text-center">
+                            {% if item.grade %}
+                            <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl font-black text-sm shadow-sm
+                                {% if item.grade.grade_letter == 'A' %} bg-emerald-100 text-emerald-600 ring-1 ring-emerald-200
+                                {% elif item.grade.grade_letter == 'B' %} bg-blue-100 text-blue-600 ring-1 ring-blue-200
+                                {% elif item.grade.grade_letter == 'C' %} bg-amber-100 text-amber-600 ring-1 ring-amber-200
+                                {% else %} bg-rose-100 text-rose-600 ring-1 ring-rose-200 {% endif %}">
+                                {{ item.grade.grade_letter }}
+                            </div>
+                            {% else %}
+                            <span class="text-slate-300 font-black">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="py-20 flex flex-col items-center justify-center text-center">
+            <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-4">
+                <svg class="w-10 h-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            </div>
+            <p class="text-lg font-bold text-slate-400">No students enrolled yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

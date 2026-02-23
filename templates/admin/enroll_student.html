@@ -1,0 +1,110 @@
+{% extends "admin/navigation.html" %}
+
+{% block page_title %}New Enrollment Registry{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-6 duration-700">
+    
+    <a href="{% url 'courses:manage_enrollments' %}" class="inline-flex items-center gap-2 text-slate-400 hover:text-orange-600 transition-colors mb-6 group">
+        <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15 19l-7-7 7-7"></path></svg>
+        <span class="text-[10px] font-black uppercase tracking-[0.2em]">Enrollment Ledger</span>
+    </a>
+
+    <div class="bg-white rounded-[2.5rem] shadow-xl shadow-orange-100/50 border border-slate-100 overflow-hidden">
+        <div class="px-10 py-8 bg-orange-50/30 border-b border-orange-100/50 flex items-center justify-between">
+            <div>
+                <h2 class="text-2xl font-black text-slate-900 tracking-tight">Course Enrollment</h2>
+                <p class="text-orange-600 font-bold text-xs uppercase tracking-widest mt-1">Bind Student to Academic Program</p>
+            </div>
+            <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center shadow-inner">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+            </div>
+        </div>
+
+        <div class="p-10">
+            <form method="POST" class="space-y-8">
+                {% csrf_token %}
+                
+                {% if form.non_field_errors %}
+                <div class="p-4 bg-rose-50 border-2 border-rose-100 rounded-2xl flex items-start gap-3 animate-in slide-in-from-top-2">
+                    <svg class="w-5 h-5 text-rose-500 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+                    <div class="space-y-1">
+                        <p class="text-xs font-black text-rose-600 uppercase tracking-widest">Enrollment Alert</p>
+                        {% for error in form.non_field_errors %}
+                            <p class="text-sm font-bold text-rose-500">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                <div class="grid grid-cols-1 gap-y-6">
+                    {% for field in form %}
+                    <div class="flex flex-col">
+                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2 px-1">
+                            {{ field.label }}
+                        </label>
+                        
+                        <div class="relative group">
+                            {{ field }}
+                            
+                            <style>
+                                /* Scoped Orange Theme Injection */
+                                input, select, textarea {
+                                    width: 100% !important;
+                                    padding: 1rem 1.25rem !important;
+                                    background-color: #ffffff !important;
+                                    border: 2px solid #f1f5f9 !important;
+                                    border-radius: 1.25rem !important;
+                                    font-size: 0.875rem !important;
+                                    font-weight: 700 !important;
+                                    color: #1e293b !important;
+                                    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+                                    outline: none !important;
+                                }
+                                input:focus, select:focus {
+                                    border-color: #f97316 !important;
+                                    box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1) !important;
+                                    background-color: #fff !important;
+                                }
+                                select {
+                                    appearance: none;
+                                    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23f97316' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+                                    background-position: right 1rem center;
+                                    background-repeat: no-repeat;
+                                    background-size: 1.5em 1.5em;
+                                }
+                            </style>
+                        </div>
+
+                        {% if field.errors %}
+                        <div class="flex items-center gap-1.5 mt-2 px-1">
+                            <svg class="w-3.5 h-3.5 text-rose-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+                            <p class="text-rose-500 text-[11px] font-black uppercase tracking-tight">{{ field.errors.0 }}</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="pt-8 flex items-center justify-end gap-4 border-t border-slate-50">
+                    <a href="{% url 'courses:manage_enrollments' %}" 
+                       class="px-8 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-slate-600 transition-all">
+                        Abort
+                    </a>
+                    <button type="submit" 
+                            class="px-10 py-4 bg-orange-600 text-white rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-orange-700 hover:-translate-y-0.5 transition-all shadow-xl shadow-orange-200">
+                        Finalize Enrollment
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="mt-6 px-6 py-4 bg-amber-50 rounded-2xl border border-amber-100 flex gap-3">
+        <svg class="w-5 h-5 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <p class="text-[11px] text-amber-700 font-medium leading-normal">
+            <strong>Note:</strong> Enrollment will automatically generate a blank attendance record for the student in this course.
+        </p>
+    </div>
+</div>
+{% endblock %}

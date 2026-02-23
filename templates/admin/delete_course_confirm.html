@@ -1,0 +1,44 @@
+{% extends "admin/navigation.html" %}
+
+{% block page_title %}Security Protocol{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-16 animate-in zoom-in-95 duration-300">
+    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-200/50 border border-red-50 overflow-hidden text-center">
+        <div class="p-10 pb-0">
+            <div class="w-24 h-24 bg-red-50 rounded-3xl flex items-center justify-center mx-auto mb-8 transform rotate-12 group hover:rotate-0 transition-transform duration-500">
+                <svg class="w-12 h-12 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                </svg>
+            </div>
+            
+            <h2 class="text-3xl font-black text-slate-900 tracking-tight mb-3">Confirm Deletion</h2>
+            
+            <div class="px-4">
+                <p class="text-slate-500 font-medium leading-relaxed mb-8">
+                    You are about to permanently remove <span class="text-red-600 font-black tracking-tight">{{ course.course_name }}</span>. This action will purge all associated enrollments, academic grades, and attendance logs.
+                </p>
+            </div>
+        </div>
+        
+        <div class="p-8 bg-slate-50/80 border-t border-slate-100 flex gap-4">
+            <a href="{% url 'courses:manage_courses' %}" 
+               class="flex-1 py-4 text-center text-[10px] font-black uppercase tracking-widest text-slate-500 bg-white border border-slate-200 rounded-2xl hover:bg-slate-50 hover:text-slate-700 transition-all">
+                Cancel
+            </a>
+            
+            <form method="POST" class="flex-1">
+                {% csrf_token %}
+                <button type="submit" 
+                        class="w-full py-4 bg-red-600 text-white text-[10px] font-black uppercase tracking-widest rounded-2xl hover:bg-red-700 hover:-translate-y-0.5 active:translate-y-0 transition-all shadow-xl shadow-red-200">
+                    Confirm Delete
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <p class="text-center mt-8 text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">
+        Authorized Administrative Action Required
+    </p>
+</div>
+{% endblock %}

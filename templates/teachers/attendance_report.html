@@ -1,0 +1,119 @@
+{% extends "teachers/navigation.html" %}
+
+{% block page_title %}Attendance History{% endblock %}
+
+{% block content %}
+<div class="space-y-8 animate-in fade-in slide-in-from-bottom-6 duration-1000">
+
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+            <div class="flex items-center gap-2 mb-2">
+                <div class="w-8 h-8 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                </div>
+                <h1 class="text-3xl font-black text-slate-800 tracking-tight">Attendance History</h1>
+            </div>
+            <p class="text-sm font-bold text-slate-500">
+                Course: <span class="text-indigo-600 uppercase">{{ course.course_code }}</span> — {{ course.course_name }}
+            </p>
+        </div>
+
+        <a href="{% url 'teachers:teacher_course_detail' course.id %}" 
+           class="inline-flex items-center gap-2 px-6 py-3 bg-white border border-slate-200 text-slate-600 font-black text-xs uppercase tracking-widest rounded-2xl hover:bg-slate-50 transition-all shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+            Back to Course
+        </a>
+    </div>
+
+    <div class="bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-white overflow-hidden">
+        {% if dates %}
+        <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-50/50">
+                        <th class="px-8 py-6 text-[11px] font-black text-slate-400 uppercase tracking-[0.2em] sticky left-0 bg-slate-50/80 backdrop-blur-md z-20 border-r border-slate-100">
+                            Student Info
+                        </th>
+                        {% for date in dates %}
+                        <th class="px-4 py-6 text-center min-w-[80px]">
+                            <div class="flex flex-col items-center">
+                                <span class="text-[10px] font-black text-indigo-400 uppercase tracking-tighter">{{ date|date:"M" }}</span>
+                                <span class="text-lg font-black text-slate-700 leading-none">{{ date|date:"d" }}</span>
+                            </div>
+                        </th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for item in attendance_data %}
+                    <tr class="group hover:bg-indigo-50/30 transition-colors">
+                        <td class="px-8 py-5 sticky left-0 bg-white group-hover:bg-indigo-50/80 backdrop-blur-md z-10 border-r border-slate-100 transition-colors">
+                            <div class="text-sm font-black text-slate-800 whitespace-nowrap">{{ item.student.full_name }}</div>
+                            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">{{ item.student.student_code }}</div>
+                        </td>
+
+                        {% for record in item.records %}
+                        <td class="px-4 py-5 text-center">
+                            <div class="flex items-center justify-center">
+                                {% if record.status == 'Present' %}
+                                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-black text-sm shadow-sm shadow-emerald-100">P</div>
+                                {% elif record.status == 'Absent' %}
+                                    <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-black text-sm shadow-sm shadow-rose-100 ring-2 ring-rose-200">A</div>
+                                {% elif record.status == 'Late' %}
+                                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-black text-sm shadow-sm shadow-amber-100">L</div>
+                                {% else %}
+                                    <div class="w-9 h-9 rounded-xl bg-slate-50 text-slate-300 flex items-center justify-center font-black text-sm">—</div>
+                                {% endif %}
+                            </div>
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="px-8 py-6 bg-slate-50/50 border-t border-slate-100 flex flex-wrap gap-8">
+            <div class="flex items-center gap-3">
+                <div class="w-6 h-6 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-600 text-[10px] font-black">P</div>
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Present</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="w-6 h-6 rounded-lg bg-rose-100 flex items-center justify-center text-rose-600 text-[10px] font-black">A</div>
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Absent</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="w-6 h-6 rounded-lg bg-amber-100 flex items-center justify-center text-amber-600 text-[10px] font-black">L</div>
+                <span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Late</span>
+            </div>
+        </div>
+        {% else %}
+        <div class="py-24 flex flex-col items-center justify-center text-center">
+            <div class="w-20 h-20 bg-slate-50 rounded-full flex items-center justify-center mb-4">
+                <svg class="w-10 h-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            </div>
+            <h3 class="text-xl font-black text-slate-800">No History Available</h3>
+            <p class="text-slate-500 font-medium mt-2">You haven't recorded any attendance for this course yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<style>
+    /* Custom Scrollbar for better UI */
+    .custom-scrollbar::-webkit-scrollbar {
+        height: 8px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+    }
+</style>
+{% endblock %}

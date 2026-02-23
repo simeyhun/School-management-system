@@ -1,0 +1,24 @@
+{% extends 'accounts/layout.html' %}
+
+{% block body %}
+<div class="min-h-screen flex items-center justify-center bg-gray-100 px-4">
+    <div class="max-w-md w-full bg-white rounded-xl shadow-lg p-8 text-center border border-gray-200">
+        
+        <!-- Icon -->
+        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6">
+            <svg class="w-8 h-8 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+        </div>
+
+        <h1 class="text-2xl font-bold text-gray-900 mb-2">Account Setup Required</h1>
+        <p class="text-gray-600 mb-8">{{ msg|default:"Your account does not have an assigned role yet. Please contact the administrator." }}</p>
+
+        <div class="space-y-3">
+            <a href="{% url 'logout' %}" class="block w-full px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition shadow-md">
+                Logout
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

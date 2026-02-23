@@ -1,0 +1,168 @@
+{% extends "admin/navigation.html" %}
+
+{% block page_title %}Systems Intelligence{% endblock %}
+
+{% block content %}
+<div class="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+            <h1 class="text-4xl font-black text-slate-900 tracking-tight">Admin Dashboard</h1>
+            <p class="text-slate-500 font-bold text-xs uppercase tracking-[0.3em] mt-2">Institutional Analytics & Control</p>
+        </div>
+        <div class="hidden md:flex items-center gap-3 px-4 py-2 bg-emerald-50 rounded-2xl border border-emerald-100">
+            <span class="relative flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+            </span>
+            <span class="text-xs font-black text-emerald-700 uppercase tracking-widest">System Live</span>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div class="group bg-white p-8 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-50 hover:-translate-y-1 transition-all">
+            <div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+            </div>
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Students</p>
+            <h2 class="text-3xl font-black text-slate-900 mt-1">{{ total_students }}</h2>
+        </div>
+
+        <div class="group bg-white p-8 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-50 hover:-translate-y-1 transition-all">
+            <div class="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+            </div>
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Faculty</p>
+            <h2 class="text-3xl font-black text-slate-900 mt-1">{{ total_teachers }}</h2>
+        </div>
+
+        <div class="group bg-white p-8 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-50 hover:-translate-y-1 transition-all">
+            <div class="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center text-indigo-600 mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+            </div>
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Courses</p>
+            <h2 class="text-3xl font-black text-slate-900 mt-1">{{ total_courses }}</h2>
+        </div>
+
+        <div class="group bg-white p-8 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-50 hover:-translate-y-1 transition-all">
+            <div class="w-12 h-12 bg-orange-50 rounded-2xl flex items-center justify-center text-orange-600 mb-6 group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+            </div>
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Enrollments</p>
+            <h2 class="text-3xl font-black text-slate-900 mt-1">{{ total_enrollments }}</h2>
+        </div>
+
+        <div class="group bg-white p-8 rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-50 hover:-translate-y-1 transition-all">
+            <div class="w-12 h-12 bg-rose-50 rounded-2xl flex items-center justify-center text-rose-600 mb-6 group-hover:bg-rose-600 group-hover:text-white transition-colors">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+            </div>
+            <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Divisions</p>
+            <h2 class="text-3xl font-black text-slate-900 mt-1">{{ total_departments }}</h2>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-6">
+        <div class="bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-50 p-8">
+            <h2 class="text-xl font-black text-slate-800 tracking-tight mb-8 flex items-center gap-3">
+                <span class="w-1.5 h-6 bg-blue-600 rounded-full"></span>
+                System Overview
+            </h2>
+            <div class="h-80">
+                <canvas id="statsBarChart"></canvas>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-[2.5rem] shadow-xl shadow-slate-200/50 border border-slate-50 p-8">
+            <h2 class="text-xl font-black text-slate-800 tracking-tight mb-8 flex items-center gap-3">
+                <span class="w-1.5 h-6 bg-indigo-600 rounded-full"></span>
+                Distribution
+            </h2>
+            <div class="h-80">
+                <canvas id="statsDoughnutChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-12 space-y-6">
+        <h2 class="text-2xl font-black text-slate-900 tracking-tight">Quick Actions Console</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <a href="{% url 'students:manage_students' %}" class="flex flex-col p-6 bg-blue-600 text-white rounded-3xl transition-all hover:bg-blue-700 hover:-translate-y-1 shadow-lg shadow-blue-200 group">
+                <span class="text-[10px] font-black uppercase tracking-widest opacity-70 group-hover:opacity-100">Portal</span>
+                <span class="text-sm font-black mt-1">Students</span>
+            </a>
+
+            <a href="{% url 'teachers:manage_teachers' %}" class="flex flex-col p-6 bg-emerald-600 text-white rounded-3xl transition-all hover:bg-emerald-700 hover:-translate-y-1 shadow-lg shadow-emerald-200 group">
+                <span class="text-[10px] font-black uppercase tracking-widest opacity-70 group-hover:opacity-100">Portal</span>
+                <span class="text-sm font-black mt-1">Teachers</span>
+            </a>
+
+            <a href="{% url 'courses:manage_courses' %}" class="flex flex-col p-6 bg-indigo-600 text-white rounded-3xl transition-all hover:bg-indigo-700 hover:-translate-y-1 shadow-lg shadow-indigo-200 group">
+                <span class="text-[10px] font-black uppercase tracking-widest opacity-70 group-hover:opacity-100">Portal</span>
+                <span class="text-sm font-black mt-1">Courses</span>
+            </a>
+
+            <a href="{% url 'courses:manage_enrollments' %}" class="flex flex-col p-6 bg-orange-600 text-white rounded-3xl transition-all hover:bg-orange-700 hover:-translate-y-1 shadow-lg shadow-orange-200 group">
+                <span class="text-[10px] font-black uppercase tracking-widest opacity-70 group-hover:opacity-100">Portal</span>
+                <span class="text-sm font-black mt-1">Enrollments</span>
+            </a>
+
+            <a href="{% url 'index' %}" class="flex flex-col p-6 bg-slate-800 text-white rounded-3xl transition-all hover:bg-black hover:-translate-y-1 shadow-lg shadow-slate-200 group">
+                <span class="text-[10px] font-black uppercase tracking-widest opacity-70 group-hover:opacity-100">System</span>
+                <span class="text-sm font-black mt-1">Router Index</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const labels = ["Students", "Teachers", "Courses", "Enrollments", "Departments"];
+    const values = [{{ total_students }}, {{ total_teachers }}, {{ total_courses }}, {{ total_enrollments }}, {{ total_departments }}];
+    const totalAll = values.reduce((a, b) => a + b, 0);
+
+    // Bar Chart
+    new Chart(document.getElementById("statsBarChart").getContext("2d"), {
+        type: "bar",
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                borderRadius: 15,
+                backgroundColor: ["#2563eb", "#059669", "#4f46e5", "#ea580c", "#e11d48"],
+                barThickness: 32
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { grid: { borderDash: [5, 5], drawBorder: false }, ticks: { font: { weight: '600' } } },
+                x: { grid: { display: false }, ticks: { font: { weight: '800', size: 10 } } }
+            }
+        }
+    });
+
+    // Doughnut Chart
+    new Chart(document.getElementById("statsDoughnutChart").getContext("2d"), {
+        type: "doughnut",
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values,
+                backgroundColor: ["#3b82f6", "#10b981", "#6366f1", "#f97316", "#f43f5e"],
+                borderWidth: 0,
+                hoverOffset: 20
+            }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            cutout: "82%",
+            plugins: {
+                legend: { position: 'bottom', labels: { usePointStyle: true, padding: 30, font: { weight: '700', size: 11 } } }
+            }
+        }
+    });
+</script>
+{% endblock %}

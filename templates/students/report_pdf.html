@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Report - {{ student.full_name }}</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 11pt;
+        color: #333;
+        line-height: 1.5;
+        padding: 2cm;
+        background: #fff;
+      }
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+        border-bottom: 2px solid #333;
+        padding-bottom: 20px;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 24pt;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .header p {
+        margin: 5px 0 0;
+        color: #666;
+        font-size: 10pt;
+      }
+      .student-info {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 30px;
+        font-size: 11pt;
+      }
+      .student-info div {
+        flex: 1;
+      }
+      .label {
+        font-weight: bold;
+        color: #555;
+        width: 120px;
+        display: inline-block;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 10px 12px;
+        text-align: left;
+      }
+      th {
+        background-color: #f8f9fa;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 9pt;
+        color: #444;
+      }
+      .gpa-summary {
+        background-color: #f8f9fa;
+        border: 1px solid #ddd;
+        padding: 20px;
+        border-radius: 5px;
+        text-align: right;
+        margin-top: 20px;
+      }
+      .gpa-summary h3 {
+        margin: 0;
+        font-size: 14pt;
+      }
+      .gpa-summary p {
+        margin: 5px 0 0;
+        font-size: 10pt;
+        color: #666;
+      }
+      .footer {
+        margin-top: 50px;
+        font-size: 9pt;
+        text-align: center;
+        color: #999;
+        border-top: 1px solid #ddd;
+        padding-top: 10px;
+      }
+      @media print {
+        body {
+          padding: 0;
+        }
+        .no-print {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body onload="window.print()">
+    <div
+      class="no-print"
+      style="
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        background: #fff;
+        padding: 10px;
+        border: 1px solid #ccc;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 5px;
+      "
+    >
+      <button
+        onclick="window.print()"
+        style="
+          cursor: pointer;
+          padding: 8px 15px;
+          background: #000;
+          color: #fff;
+          border: none;
+          border-radius: 3px;
+          font-weight: bold;
+        "
+      >
+        Print / Save as PDF
+      </button>
+      <button
+        onclick="window.close()"
+        style="
+          cursor: pointer;
+          padding: 8px 15px;
+          background: #ccc;
+          color: #000;
+          border: none;
+          border-radius: 3px;
+          margin-left: 5px;
+        "
+      >
+        Close
+      </button>
+    </div>
+
+    <div class="header">
+      <h1>Official Academic Transcript</h1>
+      <p>Student Management System</p>
+    </div>
+
+    <div class="student-info">
+      <div>
+        <div><span class="label">Full Name:</span> {{ student.full_name }}</div>
+        <div>
+          <span class="label">Student Id:</span> {{ student.student_code }}
+        </div>
+        <div>
+          <span class="label">Date of Birth:</span> {{ student.date_of_birth }}
+        </div>
+      </div>
+      <div style="text-align: right">
+        <div><span class="label">Gender:</span> {{ student.gender }}</div>
+        <div><span class="label">Phone:</span> {{ student.phone }}</div>
+        <div>
+          <span class="label">Generated:</span> {{ generated_at|date:"M d, Y" }}
+        </div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Course</th>
+          <th>Semester</th>
+          <th style="text-align: center">Credits</th>
+          <th style="text-align: center">Midterm</th>
+          <th style="text-align: center">Final</th>
+          <th style="text-align: center">Total</th>
+          <th style="text-align: center">Grade</th>
+          <th style="text-align: center">GPA</th>
+          <th style="text-align: center">Attendance</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in report_data %}
+        <tr>
+          <td>
+            <strong>{{ item.course.course_name }}</strong><br />
+            <small style="color: #666">{{ item.course.course_code }}</small>
+          </td>
+          <td>{{ item.semester }} {{ item.year }}</td>
+          <td style="text-align: center">{{ item.course.credit }}</td>
+
+          {% if item.grade %}
+          <td style="text-align: center">{{ item.grade.midterm_score }}</td>
+          <td style="text-align: center">{{ item.grade.final_score }}</td>
+          <td style="text-align: center; font-weight: bold">
+            {{ item.grade.total_score }}
+          </td>
+          <td style="text-align: center; font-weight: bold">
+            {{ item.grade.grade_letter }}
+          </td>
+          <td style="text-align: center">{{ item.grade.gpa }}</td>
+          {% else %}
+          <td
+            colspan="5"
+            style="text-align: center; color: #999; font-style: italic"
+          >
+            In Progress
+          </td>
+          {% endif %}
+
+          <td style="text-align: center">{{ item.attendance_pct }}%</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="gpa-summary">
+      <h3>Cumulative GPA: {{ overall_gpa }}</h3>
+      <p>Total Credits Earned: {{ total_credits }}</p>
+    </div>
+
+    <div class="footer">
+      This document is an official academic record generated by the Student
+      Management System.<br />
+      Any alteration or modification of this document renders it invalid.
+    </div>
+  </body>
+</html>

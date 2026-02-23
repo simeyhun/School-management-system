@@ -1,0 +1,44 @@
+{% extends "admin/navigation.html" %}
+
+{% block page_title %}Schedule Termination{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-16 animate-in zoom-in-95 duration-300">
+    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-200/50 border border-red-50 overflow-hidden text-center">
+        <div class="p-10 pb-0">
+            <div class="w-20 h-20 bg-red-50 rounded-3xl flex items-center justify-center mx-auto mb-8 transform rotate-6 hover:rotate-0 transition-transform duration-500">
+                <svg class="w-10 h-10 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2zM9 13h.01M12 13h.01M15 13h.01M9 17h.01M12 17h.01M15 17h.01"></path>
+                </svg>
+            </div>
+            
+            <h2 class="text-2xl font-black text-slate-900 tracking-tight mb-3">Remove Slot?</h2>
+            
+            <div class="px-2">
+                <p class="text-slate-500 font-medium leading-relaxed mb-8">
+                    Are you sure you want to delete the schedule for <span class="text-slate-900 font-black tracking-tight">{{ schedule.course.course_name }}</span> on <span class="text-indigo-600 font-black tracking-tight">{{ schedule.get_day_of_week_display }}</span>? This will clear the time slot from the institutional calendar.
+                </p>
+            </div>
+        </div>
+        
+        <div class="p-8 bg-slate-50/80 border-t border-slate-100 flex gap-4">
+            <a href="{% url 'courses:manage_schedules' %}" 
+               class="flex-1 py-4 text-center text-[10px] font-black uppercase tracking-widest text-slate-500 bg-white border border-slate-200 rounded-2xl hover:bg-slate-50 hover:text-slate-700 transition-all">
+                Keep Slot
+            </a>
+            
+            <form method="POST" class="flex-1">
+                {% csrf_token %}
+                <button type="submit" 
+                        class="w-full py-4 bg-red-600 text-white text-[10px] font-black uppercase tracking-widest rounded-2xl hover:bg-red-700 hover:-translate-y-0.5 active:translate-y-0 transition-all shadow-xl shadow-red-200">
+                    Delete Schedule
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <p class="text-center mt-8 text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">
+        Calendar Synchronization Protocol
+    </p>
+</div>
+{% endblock %}

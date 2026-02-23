@@ -1,0 +1,105 @@
+{% extends "students/navigation.html" %}
+
+{% block page_title %}Attendance History{% endblock %}
+
+{% block content %}
+<div class="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+    
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+        <div>
+            <p class="text-sm font-bold text-slate-400 uppercase tracking-[0.2em]">Detailed session tracking for all your courses</p>
+        </div>
+        <a href="{% url 'attendances:student_request_absence' %}" 
+           class="group flex items-center gap-3 px-8 py-4 bg-slate-900 text-white rounded-[2rem] font-black text-xs uppercase tracking-widest hover:bg-cyan-600 hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-slate-200">
+            <svg class="w-4 h-4 group-hover:rotate-90 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M12 4v16m8-8H4"></path></svg>
+            Request Absence
+        </a>
+    </div>
+    
+    {% if attendance_summary %}
+        {% for item in attendance_summary %}
+        <div class="bg-white rounded-[2.5rem] border border-slate-100 shadow-sm overflow-hidden transition-all hover:shadow-md">
+            
+            <div class="px-8 py-6 border-b border-slate-50 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-slate-50/30">
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-8 bg-cyan-500 rounded-full"></div>
+                    <div>
+                        <h3 class="font-black text-slate-900 tracking-tight text-lg">{{ item.course.course_name }}</h3>
+                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest">{{ item.course.course_code }}</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-2 px-4 py-2 bg-white rounded-2xl border border-slate-100 shadow-sm">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Percentage:</span>
+                        <span class="text-sm font-black {% if item.percentage < 75 %}text-red-500{% else %}text-emerald-500{% endif %}">{{ item.percentage }}%</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-4 py-2 bg-[#1E293B] rounded-2xl shadow-lg shadow-slate-900/10">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Present:</span>
+                        <span class="text-sm font-black text-white">{{ item.present }}/{{ item.total }}</span>
+                    </div>
+                </div>
+            </div>
+            
+            {% if item.records %}
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50/50">
+                            <th class="px-8 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest">Session Date</th>
+                            <th class="px-8 py-4 text-[11px] font-bold text-slate-500 uppercase tracking-widest text-right">Attendance Status</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        {% for record in item.records %}
+                        <tr class="group hover:bg-slate-50/80 transition-all duration-200">
+                            <td class="px-8 py-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 bg-white rounded-xl border border-slate-100 text-slate-400 group-hover:text-cyan-500 transition-colors">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                    </div>
+                                    <span class="text-sm font-bold text-slate-700">{{ record.date }}</span>
+                                </div>
+                            </td>
+                            <td class="px-8 py-5 text-right">
+                                {% if record.status == 'Present' %}
+                                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-600 text-[11px] font-black uppercase tracking-tight border border-emerald-100">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                        Present
+                                    </span>
+                                {% elif record.status == 'Absent' %}
+                                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-red-50 text-red-600 text-[11px] font-black uppercase tracking-tight border border-red-100">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+                                        Absent
+                                    </span>
+                                {% elif record.status == 'Late' %}
+                                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-amber-50 text-amber-600 text-[11px] font-black uppercase tracking-tight border border-amber-100">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                        Late
+                                    </span>
+                                {% else %}
+                                    <span class="text-xs font-bold text-slate-400">{{ record.status }}</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="py-12 text-center">
+                <p class="text-sm font-bold text-slate-400 italic">No activity logged for this curriculum yet.</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="bg-white p-20 rounded-[3rem] border border-slate-100 shadow-sm text-center">
+            <div class="w-20 h-20 bg-slate-50 rounded-[2rem] flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+            </div>
+            <h3 class="text-xl font-black text-slate-900">No Enrolled Courses Found</h3>
+            <p class="text-slate-500 text-sm mt-2">Attendance logs will appear here once you are registered in a course.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

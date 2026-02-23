@@ -1,0 +1,46 @@
+{% extends "admin/navigation.html" %}
+
+{% block page_title %}Terminal Action{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-16 animate-in zoom-in-95 duration-300">
+    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-200/40 border border-red-50 overflow-hidden text-center">
+        
+        <div class="p-10 pb-0">
+            <div class="w-24 h-24 bg-rose-50 rounded-[2rem] flex items-center justify-center mx-auto mb-8 transform -rotate-3 hover:rotate-0 transition-transform duration-500 shadow-inner">
+                <svg class="w-12 h-12 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6"></path>
+                </svg>
+            </div>
+            
+            <h2 class="text-3xl font-black text-slate-900 tracking-tight mb-3">Terminate Profile</h2>
+            
+            <div class="px-4">
+                <p class="text-slate-500 font-medium leading-relaxed mb-8">
+                    You are about to permanently delete <span class="text-slate-900 font-black tracking-tight">{{ student.full_name }}</span>. This will purge all academic history, enrollment logs, and performance metrics from the core database.
+                </p>
+            </div>
+        </div>
+        
+        <div class="p-8 bg-slate-50/80 border-t border-slate-100 flex gap-4">
+            <a href="{% url 'students:manage_students' %}" 
+               class="flex-1 py-4 text-center text-[10px] font-black uppercase tracking-widest text-slate-500 bg-white border border-slate-200 rounded-2xl hover:bg-slate-50 hover:text-slate-700 transition-all shadow-sm">
+                Abort
+            </a>
+            
+            <form method="POST" class="flex-1">
+                {% csrf_token %}
+                <button type="submit" 
+                        class="w-full py-4 bg-red-600 text-white text-[10px] font-black uppercase tracking-widest rounded-2xl hover:bg-red-700 hover:-translate-y-0.5 active:translate-y-0 transition-all shadow-xl shadow-red-200">
+                    Purge Record
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <p class="text-center mt-8 text-[10px] font-black text-slate-400 uppercase tracking-[0.3em] flex items-center justify-center gap-2">
+        <svg class="w-3 h-3 text-red-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"></path></svg>
+        Irreversible Transaction Protocol
+    </p>
+</div>
+{% endblock %}

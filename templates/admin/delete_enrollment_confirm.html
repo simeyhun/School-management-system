@@ -1,0 +1,45 @@
+{% extends "admin/navigation.html" %}
+
+{% block page_title %}Revoke Access{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto mt-16 animate-in zoom-in-95 duration-300">
+    <div class="bg-white rounded-[2.5rem] shadow-2xl shadow-red-200/50 border border-red-50 overflow-hidden text-center">
+        <div class="p-10 pb-0">
+            <div class="w-24 h-24 bg-rose-50 rounded-3xl flex items-center justify-center mx-auto mb-8 transform -rotate-6 transition-transform hover:rotate-0 duration-500">
+                <svg class="w-12 h-12 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6"></path>
+                </svg>
+            </div>
+            
+            <h2 class="text-3xl font-black text-slate-900 tracking-tight mb-3">Revoke Enrollment</h2>
+            
+            <div class="px-2">
+                <p class="text-slate-500 font-medium leading-relaxed mb-8">
+                    Are you sure you want to remove <span class="text-slate-900 font-black tracking-tight">{{ enrollment.student.full_name }}</span> from the <span class="text-indigo-600 font-black tracking-tight">{{ enrollment.course.course_name }}</span> roster? 
+                    <span class="block mt-2 text-rose-600 text-xs font-bold uppercase tracking-wider">This will wipe all attendance and grade data.</span>
+                </p>
+            </div>
+        </div>
+        
+        <div class="p-8 bg-slate-50/80 border-t border-slate-100 flex gap-4">
+            <a href="{% url 'courses:manage_enrollments' %}" 
+               class="flex-1 py-4 text-center text-[10px] font-black uppercase tracking-widest text-slate-500 bg-white border border-slate-200 rounded-2xl hover:bg-slate-50 hover:text-slate-700 transition-all">
+                Cancel
+            </a>
+            
+            <form method="POST" class="flex-1">
+                {% csrf_token %}
+                <button type="submit" 
+                        class="w-full py-4 bg-red-600 text-white text-[10px] font-black uppercase tracking-widest rounded-2xl hover:bg-red-700 hover:-translate-y-0.5 active:translate-y-0 transition-all shadow-xl shadow-red-200">
+                    Confirm Removal
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <p class="text-center mt-8 text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">
+        Academic Record Modification Protocol
+    </p>
+</div>
+{% endblock %}

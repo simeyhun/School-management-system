@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        visibility: hidden;
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {},
+        },
+      };
+      // Show body after tailwind is ready
+      window.onload = function () {
+        document.body.style.visibility = "visible";
+        // Check for saved theme preference or default to light mode
+        const theme = localStorage.getItem("theme") || "light";
+        if (theme === "dark") {
+          document.documentElement.classList.add("dark");
+        }
+        // Dark mode toggle
+        const toggleButton = document.getElementById("dark-mode-toggle");
+        if (toggleButton) {
+          toggleButton.addEventListener("click", function () {
+            const html = document.documentElement;
+            if (html.classList.contains("dark")) {
+              html.classList.remove("dark");
+              localStorage.setItem("theme", "light");
+            } else {
+              html.classList.add("dark");
+              localStorage.setItem("theme", "dark");
+            }
+          });
+        }
+      };
+    </script>
+  </head>
+  <body>
+    {% block body %} {% endblock %} {% block scripts %} {% endblock %}
+  </body>
+</html>

@@ -1,0 +1,393 @@
+{% extends "admin/layout.html" %} {% block body %}
+
+<div class="flex bg-gray-50 font-sans">
+  <aside
+    class="fixed inset-y-0 left-0 w-72 bg-slate-900 text-white hidden md:flex flex-col shadow-2xl z-50"
+  >
+    <div class="h-20 flex items-center px-8 border-b border-slate-800 shrink-0">
+      <div class="flex items-center gap-3">
+        <div
+          class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/30"
+        >
+          <svg
+            class="w-5 h-5 text-white"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"
+            ></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-white">
+            Admin Panel
+          </h1>
+          <p class="text-xs text-slate-400 font-medium">Management System</p>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+      <a
+        href="{% url 'admin_dashboard' %}"
+        class="group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white hover:shadow-md hover:translate-x-1"
+      >
+        <svg
+          class="mr-3 h-5 w-5 text-slate-400 group-hover:text-blue-400 transition-colors"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
+          ></path>
+        </svg>
+        Dashboard
+      </a>
+
+      <div class="pt-4 pb-2">
+        <p
+          class="px-4 text-xs font-semibold text-slate-500 uppercase tracking-wider"
+        >
+          People
+        </p>
+      </div>
+
+      <a
+        href="{% url 'students:manage_students' %}"
+        class="group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white hover:shadow-md hover:translate-x-1"
+      >
+        <svg
+          class="mr-3 h-5 w-5 text-slate-400 group-hover:text-blue-400 transition-colors"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
+          ></path>
+        </svg>
+        Manage Students
+      </a>
+
+      <a
+        href="{% url 'teachers:manage_teachers' %}"
+        class="group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white hover:shadow-md hover:translate-x-1"
+      >
+        <svg
+          class="mr-3 h-5 w-5 text-slate-400 group-hover:text-blue-400 transition-colors"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+          ></path>
+        </svg>
+        Manage Teachers
+      </a>
+
+      <div class="pt-4 pb-2">
+        <p
+          class="px-4 text-xs font-semibold text-slate-500 uppercase tracking-wider"
+        >
+          Academic
+        </p>
+      </div>
+
+      <a
+        href="{% url 'departments:manage_departments' %}"
+        class="group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white hover:shadow-md hover:translate-x-1"
+      >
+        <svg
+          class="mr-3 h-5 w-5 text-slate-400 group-hover:text-blue-400 transition-colors"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
+          ></path>
+        </svg>
+        Manage Departments
+      </a>
+
+      <a
+        href="{% url 'courses:manage_courses' %}"
+        class="group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white hover:shadow-md hover:translate-x-1"
+      >
+        <svg
+          class="mr-3 h-5 w-5 text-slate-400 group-hover:text-blue-400 transition-colors"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
+          ></path>
+        </svg>
+        Manage Courses
+      </a>
+
+      <a
+        href="{% url 'courses:manage_enrollments' %}"
+        class="group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white hover:shadow-md hover:translate-x-1"
+      >
+        <svg
+          class="mr-3 h-5 w-5 text-slate-400 group-hover:text-blue-400 transition-colors"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"
+          ></path>
+        </svg>
+        Manage Enrollments
+      </a>
+
+      <a
+        href="{% url 'courses:manage_schedules' %}"
+        class="group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white hover:shadow-md hover:translate-x-1"
+      >
+        <svg
+          class="mr-3 h-5 w-5 text-slate-400 group-hover:text-blue-400 transition-colors"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+          ></path>
+        </svg>
+        Schedules
+      </a>
+
+      <a
+        href="{% url 'reports:report' %}"
+        class="group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white hover:shadow-md hover:translate-x-1"
+      >
+        <svg
+          class="mr-3 h-5 w-5 text-slate-400 group-hover:text-blue-400 transition-colors"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+          ></path>
+        </svg>
+
+        Reports
+      </a>
+
+      <a
+        href="{% url 'attendances:admin_manage_absences' %}"
+        class="group flex items-center px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 text-slate-300 hover:bg-slate-800 hover:text-white hover:shadow-md hover:translate-x-1"
+      >
+        <svg
+          class="mr-3 h-5 w-5 text-slate-400 group-hover:text-blue-400 transition-colors"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+          ></path>
+        </svg>
+        Absence Requests
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-slate-800">
+      <a
+        href="{% url 'logout' %}"
+        class="flex items-center justify-center w-full px-4 py-3 text-sm font-bold text-red-400 bg-slate-800 rounded-xl transition-all hover:bg-red-600 hover:text-white hover:shadow-lg shadow-black/20"
+      >
+        <svg
+          class="w-5 h-5 mr-2"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+          ></path>
+        </svg>
+        Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <main
+    class="flex-1 md:ml-72 flex flex-col min-w-0 bg-gray-50/50 dark:bg-gray-900/50 min-h-screen"
+  >
+    <header
+      class="sticky top-0 z-40 px-8 py-4 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl border-b border-gray-200 dark:border-gray-700 flex justify-between items-center"
+    >
+      <div class="flex items-center gap-4">
+        <button
+          class="md:hidden p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            ></path>
+          </svg>
+        </button>
+
+        <h2
+          class="text-xl font-bold text-gray-800 dark:text-gray-200 tracking-tight"
+        >
+          {% block page_title %}Dashboard Overview{% endblock %}
+        </h2>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button
+          id="dark-mode-toggle"
+          class="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
+            ></path>
+          </svg>
+        </button>
+        <div
+          class="flex items-center gap-3 px-3 py-1.5 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-full shadow-sm"
+        >
+          <div
+            class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold"
+          >
+            {{ request.user.username|slice:":1"|upper }}
+          </div>
+          <span
+            class="text-sm font-semibold text-gray-700 pr-2 hidden sm:inline"
+            >{{ request.user.username }}</span
+          >
+        </div>
+      </div>
+    </header>
+
+    <section
+      class="p-6 md:p-8 animate-in fade-in slide-in-from-bottom-4 duration-500"
+    >
+      {% if messages %}
+      <div class="mb-6 space-y-4">
+        {% for message in messages %} {% if message.tags == 'success' %}
+        <div
+          class="rounded-2xl bg-emerald-50 border border-emerald-100 p-4 flex items-start gap-3"
+        >
+          <svg
+            class="w-5 h-5 text-emerald-500 mt-0.5 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+            ></path>
+          </svg>
+          <p class="text-emerald-700 text-sm font-bold">{{ message }}</p>
+        </div>
+        {% elif message.tags == 'error' %}
+        <div
+          class="rounded-2xl bg-rose-50 border border-rose-100 p-4 flex items-start gap-3"
+        >
+          <svg
+            class="w-5 h-5 text-rose-500 mt-0.5 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            ></path>
+          </svg>
+          <p class="text-rose-700 text-sm font-bold">{{ message }}</p>
+        </div>
+        {% else %}
+        <div
+          class="rounded-2xl bg-blue-50 border border-blue-100 p-4 flex items-start gap-3"
+        >
+          <svg
+            class="w-5 h-5 text-blue-500 mt-0.5 shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+            ></path>
+          </svg>
+          <p class="text-blue-700 text-sm font-bold">{{ message }}</p>
+        </div>
+        {% endif %} {% endfor %}
+      </div>
+      {% endif %} {% block content %}{% endblock %}
+    </section>
+  </main>
+</div>
+
+{% endblock %}
